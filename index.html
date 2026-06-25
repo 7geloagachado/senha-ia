@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>⚡ CyberPass - Gerador de Senhas</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <div class="cyber-container">
+        <!-- Header com animação neon -->
+        <header class="cyber-header">
+            <div class="header-glow"></div>
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="3" y="11" width="18" height="11" rx="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        <circle cx="12" cy="16" r="1.5" />
+                    </svg>
+                </div>
+                <h1 class="cyber-title">
+                    <span class="title-neon">CYBER</span>
+                    <span class="title-pass">PASS</span>
+                </h1>
+            </div>
+            <p class="cyber-subtitle">🔐 Gerador de senhas de alta segurança</p>
+        </header>
+
+        <!-- Display da senha -->
+        <section class="cyber-card password-card">
+            <div class="password-display">
+                <div class="password-field">
+                    <input type="text" id="campo-senha" readonly placeholder="••••••••••••" />
+                    <div class="password-status" id="status-indicator"></div>
+                </div>
+                <button id="btn-copiar" class="cyber-btn copy-btn">
+                    <span>📋</span>
+                    <span class="btn-text">Copiar</span>
+                </button>
+            </div>
+            <div class="password-strength">
+                <div class="strength-bar-container">
+                    <div class="strength-bar" id="forca-bar"></div>
+                </div>
+                <div class="strength-labels">
+                    <span>💀 Fraca</span>
+                    <span>⚡ Média</span>
+                    <span>🚀 Forte</span>
+                </div>
+            </div>
+            <p class="entropy-text" id="entropia-texto">⏳ Calculando segurança...</p>
+        </section>
+
+        <!-- Painel de controles -->
+        <section class="cyber-card controls-card">
+            <div class="controls-grid">
+                <!-- Comprimento -->
+                <div class="control-group">
+                    <label class="control-label">📏 Comprimento</label>
+                    <div class="stepper cyber-stepper">
+                        <button class="stepper-btn" id="btn-dec">−</button>
+                        <span class="stepper-value" id="tamanho-texto">12</span>
+                        <button class="stepper-btn" id="btn-inc">+</button>
+                    </div>
+                </div>
+
+                <!-- Características -->
+                <div class="control-group">
+                    <label class="control-label">🔧 Caracteres</label>
+                    <div class="cyber-checkboxes">
+                        <label class="cyber-check">
+                            <input type="checkbox" id="chk-maius" checked />
+                            <span class="checkmark"></span>
+                            <span class="check-label">A-Z</span>
+                        </label>
+                        <label class="cyber-check">
+                            <input type="checkbox" id="chk-minus" />
+                            <span class="checkmark"></span>
+                            <span class="check-label">a-z</span>
+                        </label>
+                        <label class="cyber-check">
+                            <input type="checkbox" id="chk-num" />
+                            <span class="checkmark"></span>
+                            <span class="check-label">0-9</span>
+                        </label>
+                        <label class="cyber-check">
+                            <input type="checkbox" id="chk-simb" />
+                            <span class="checkmark"></span>
+                            <span class="check-label">!@#</span>
+                        </label>
+                        <label class="cyber-check">
+                            <input type="checkbox" id="chk-especiais" />
+                            <span class="checkmark"></span>
+                            <span class="check-label">⛓️</span>
+                        </label>
+                        <label class="cyber-check">
+                            <input type="checkbox" id="chk-sem-ambiguos" />
+                            <span class="checkmark"></span>
+                            <span class="check-label">🚫 Ambíguos</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botão gerar -->
+            <button class="cyber-btn generate-btn" id="btn-gerar">
+                <span class="btn-icon">⚡</span>
+                <span class="btn-text">GERAR SENHA</span>
+                <span class="btn-shine"></span>
+            </button>
+        </section>
+
+        <!-- Rodapé -->
+        <footer class="cyber-footer">
+            <div class="footer-grid">
+                <div>
+                    <p><strong>CyberPass</strong> • v2.0</p>
+                    <p class="footer-small">Desenvolvido por <strong>Jean Lucas</strong></p>
+                </div>
+                <div>
+                    <p class="footer-small">🔒 Segurança de nível militar</p>
+                    <p class="footer-small">📅 <span id="ano-atual"></span></p>
+                </div>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">GitHub</a>
+                    <a href="#" class="footer-link">Alura</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        document.getElementById('ano-atual').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
